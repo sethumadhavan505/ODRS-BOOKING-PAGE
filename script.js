@@ -46,7 +46,7 @@ form.addEventListener("submit", function (e) {
     const otherDepartment = document.getElementById("otherDepartment").value.trim();
 
     // Accept only correctly formatted Gmail addresses.
-    if (!/^[a-zA-Z0-9._%+-]+@gmail\\.com$/i.test(email)) {
+    if (!/^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(email)) {
         showEmailError();
         document.getElementById("email").focus();
         return;
