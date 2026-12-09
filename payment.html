@@ -119,7 +119,7 @@ document.getElementById("payBtn").addEventListener("click", function () {
 
         console.error(error);
 
-        alert("Failed to send email. Please try again.");
+        alert("Submission failed: " + (error.message || "Please try again.") + "\nIf you received confirmation emails, contact ODRS before submitting again.");
 
         // Re-enable button if sending fails
         submitBtn.disabled = false;
