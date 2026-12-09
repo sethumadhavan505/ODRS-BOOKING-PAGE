@@ -14,9 +14,9 @@ form.addEventListener("submit", function (e) {
     const otherCollege = document.getElementById("otherCollege").value.trim();
     const otherDepartment = document.getElementById("otherDepartment").value.trim();
 
-    // Google Sign-In
+    // Email is entered manually by the customer
     if (email === "") {
-        alert("Please Sign in with Google first.");
+        alert("Please enter your Gmail address.");
         return;
     }
 
@@ -45,9 +45,9 @@ form.addEventListener("submit", function (e) {
         return;
     }
 
-    // Gmail Validation
-    if (!email.endsWith("@gmail.com")) {
-        alert("Only Gmail accounts are allowed.");
+    // Gmail Validation (format + domain)
+    if (!/^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(email)) {
+        alert("Please enter a valid Gmail address, for example sample@gmail.com.");
         return;
     }
 
