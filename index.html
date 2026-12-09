@@ -1,296 +1,161 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ODRS Booking Form</title>
-<link rel="icon" href="favicon.ico" type="image/x-icon">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ODRS Booking Form</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-<!-- ODRS OFFICE CLOSED NOTICE -->
-<script>
-  const SHOW_ODRS_CLOSED_NOTICE = true;
-</script>
+  <!-- ODRS OFFICE CLOSED NOTICE: keep false to match ODRS Company -->
+  <script>
+    const SHOW_ODRS_CLOSED_NOTICE = false;
+  </script>
 
-<div id="odrsClosedNotice" class="odrs-closed-notice"
-     style="display: none;">
-
-  <div class="odrs-closed-content">
-    <h1>ODRS OFFICE CLOSED</h1>
-
-    <p>Our office is temporarily closed.</p>
-
-    <img
-      src="ODRS Office Closed Sign.png"
-      alt="ODRS Office Closed Sign"
-      class="odrs-closed-image"
-    >
-
-    <p class="odrs-closed-message">
-      Thank you for your understanding.
-    </p>
+  <div id="odrsClosedNotice" class="odrs-closed-notice" style="display: none;">
+    <div class="odrs-closed-content">
+      <h1>ODRS OFFICE CLOSED</h1>
+      <p>Our office is temporarily closed.</p>
+      <img src="ODRS Office Closed Sign.png" alt="ODRS Office Closed Sign" class="odrs-closed-image">
+      <p class="odrs-closed-message">Thank you for your understanding.</p>
+    </div>
   </div>
 
-</div>
-
-<script>
-  if (SHOW_ODRS_CLOSED_NOTICE) {
-    document.getElementById("odrsClosedNotice").style.display = "flex";
-  }
-</script>
-<!-- END -->
-<div class="container">
-<form id="form" class="form">
-
-<h2>ODRS Booking Form</h2>
-
-<div class="form-control">
-<label>Name</label>
-<input type="text" id="name" placeholder="Enter Your Name" style="text-transform:uppercase;">
-<small>Error message</small>
-</div>
-
-<div class="form-control">
-    <label>Google Account</label>
-
-    <button type="button" id="googleBtn" class="google-btn" onclick="googleLogin()">
-    Sign in with Google
-</button>
-
-    <input type="text" id="email" readonly
-           placeholder="Sign in with Google first">
-
-    <small id="loginStatus"></small>
-</div>
-
-<div class="form-control">
-    <label>Phone Number</label>
-    <input
-        type="tel"
-        id="phone"
-        placeholder="Enter Your Mobile Number"
-        maxlength="10"
-        pattern="[0-9]{10}"
-        oninput="this.value=this.value.replace(/[^0-9]/g,'')"
-        required>
-    <small>Error message</small>
-</div>
-
-<div class="form-control">
-    <label for="offer">Select Offer</label>
-    <select id="offer">
-        <option value="">Choose a Service</option>
-        <option value="SkillRack Program Count - ₹800">
-            SkillRack Program Count - ₹800
-        </option>
-        <option value="SkillRack Test - ₹50">
-            SkillRack Test - ₹50
-        </option>
-        <option value="Manual Writing - ₹500">
-            Manual Writing - ₹500
-        </option>
-        <option value="Online Certifications - ₹100">
-            Online Certifications - ₹100
-        </option>
-        <option value="Project Works - ₹500">
-            Project Works - ₹500
-        </option>
-        <option value="Record Works - ₹350">
-            Record Works - ₹350
-        </option>
-        <option value="Github Project Works - ₹300">
-            Github Project Works - ₹300
-        </option>
-        <option value="Github 50+ Star - ₹150">
-            Github 50+ Star - ₹150
-        </option>
-        <option value="Portfolio Build - ₹300">
-            Portfolio Build - ₹300
-        </option>
-        <option value="Resume Build - ₹100">
-            Resume Build - ₹100
-        </option>
-        <option value="Codechef Coding ID sale - ₹600">
-            Codechef Coding ID sale - ₹600
-        </option>
-        <option value="Atcoder Coding ID sale - ₹600">
-            Atcoder Coding ID sale - ₹600
-        </option>
-        <option value="Codeforces Coding ID sale - ₹800">
-            Codeforces Coding ID sale - ₹800
-        </option>
-        <option value="(IEEE paper + project) sale - ₹8000">
-            (IEEE paper + project) sale - ₹8000
-        </option>
-        
-    </select>
-</div>
-
-<!-- Quantity -->
-<div class="form-control">
-    <label for="quantity">Quantity</label>
-    <select id="quantity">
-        <option value="">Select Quantity</option>
-        <option value="1">1</option>
-        <option value="2">2</option>
-        <option value="3">3</option>
-        <option value="4">4</option>
-        <option value="5">5</option>
-        <option value="6">6</option>
-        <option value="7">7</option>
-        <option value="8">8</option>
-        <option value="9">9</option>
-        <option value="10">10</option>
-    </select>
-    <small>Please select quantity.</small>
-</div>
-    
-<!-- College -->
-<div class="form-control">
-    <label for="college">College</label>
-    <select id="college" onchange="toggleCollege()">
-        <option value="">Select College</option>
-        <option value="ST. JOSEPH'S INSTITUTE OF TECHNOLOGY">ST. JOSEPH'S INSTITUTE OF TECHNOLOGY</option>
-        <option value="ST. JOSEPH'S COLLEGE OF ENGINEERING">ST. JOSEPH'S COLLEGE OF ENGINEERING</option>
-        <option value="Others">Others (Mention Below)</option>
-    </select>
-    <small>Please select your college.</small>
-</div>
-
-<!-- Other College -->
-<div class="form-control" id="otherCollegeGroup" style="display: none;">
-    <label for="otherCollege">Other College Name</label>
-    <input
-        type="text"
-        id="otherCollege"
-        placeholder="Enter Your College Name"
-    >
-    <small>Please enter your college name.</small>
-</div>
-
-<!-- Branch & Degree -->
-<div class="form-control">
-    <label for="department">Branch & Degree</label>
-    <select id="department" onchange="toggleDepartment()">
-        <option value="">Select Branch & Degree</option>
-        <option value="B.Tech IT">B.Tech IT</option>
-        <option value="B.E CSE">B.E CSE</option>
-        <option value="B.E ECE">B.E ECE</option>
-        <option value="B.E EEE">B.E EEE</option>
-        <option value="B.E MECH">B.E MECH</option>
-        <option value="B.E CIVIL">B.E CIVIL</option>
-        <option value="B.Tech AI & DS">B.Tech AI & DS</option>
-        <option value="B.Tech AI & ML">B.Tech AI & ML</option>
-        <option value="B.Tech Cyber Security">B.Tech Cyber Security</option>
-        <option value="B.Tech Biotechnology">B.Tech Biotechnology</option>
-        <option value="Other">Other (Mention Below)</option>
-    </select>
-    <small>Please select your Branch & Degree.</small>
-</div>
-
-<!-- Other Branch & Degree -->
-<div class="form-control" id="otherDepartmentGroup" style="display:none;">
-    <label for="otherDepartment">Mention Your Branch & Degree</label>
-    <input
-        type="text"
-        id="otherDepartment"
-        placeholder="Enter Your Branch & Degree"
-    >
-    <small>Please enter your Branch & Degree.</small>
-</div>
-    
-<div class="button-group">
-    <button type="button" id="backBtn">Back</button>
-    <button type="submit" id="nextBtn">Next</button>
-</div>
-
-</form>
-</div>
-
-<!-- Warning Popup -->
-<div id="warningPopup" class="warning-popup">
-    <div class="warning-box">
-        <div class="warning-icon">⚠️</div>
-        <h2>ODRS SECURITY WARNING</h2>
-        <p>Unauthorized inspection or source viewing is not allowed.</p>
-        <button onclick="closeWarning()">OK</button>
-    </div>
-</div>
-
-<style>
-.warning-popup{
-    display:none;
-    position:fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    background:rgba(0,0,0,0.7);
-    justify-content:center;
-    align-items:center;
-    z-index:99999;
-}
-.warning-box{
-    background:#fff;
-    padding:25px;
-    border-radius:15px;
-    text-align:center;
-    width:350px;
-    box-shadow:0 0 25px rgba(0,0,0,0.3);
-}
-.warning-icon{
-    font-size:60px;
-}
-.warning-box h2{
-    color:#e53935;
-    margin:10px 0;
-}
-.warning-box p{
-    color:#555;
-}
-.warning-box button{
-    margin-top:15px;
-    padding:10px 20px;
-    border:none;
-    border-radius:8px;
-    background:#e53935;
-    color:white;
-    cursor:pointer;
-}
-</style>
-
-<script>
-function showWarning() {
-    document.getElementById("warningPopup").style.display = "flex";
-}
-
-function closeWarning() {
-    document.getElementById("warningPopup").style.display = "none";
-}
-
-// Right Click
-document.addEventListener("contextmenu", function(e) {
-    e.preventDefault();
-    showWarning();
-});
-
-// Keyboard Shortcuts
-document.addEventListener("keydown", function(e) {
-    if (
-        e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && ["I", "J", "C"].includes(e.key.toUpperCase())) ||
-        (e.ctrlKey && e.key.toUpperCase() === "U")
-    ) {
-        e.preventDefault();
-        showWarning();
+  <script>
+    if (SHOW_ODRS_CLOSED_NOTICE) {
+      document.getElementById("odrsClosedNotice").style.display = "flex";
     }
-});
-</script>
-    
-<script src="script.js"></script>
+  </script>
 
+  <div class="container">
+    <form id="form" class="form">
+      <h2>ODRS Booking Form</h2>
+
+      <div class="form-control">
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Enter Your Name" style="text-transform:uppercase;">
+        <small>Error message</small>
+      </div>
+
+      <div class="form-control">
+        <label for="email">Google Account</label>
+        <button type="button" id="googleBtn" class="google-btn" onclick="googleLogin()">Sign in with Google</button>
+        <input type="text" id="email" readonly placeholder="Sign in with Google first">
+        <small id="loginStatus"></small>
+      </div>
+
+      <div class="form-control">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="Enter Your Mobile Number" maxlength="10" pattern="[0-9]{10}" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required>
+        <small>Error message</small>
+      </div>
+
+      <div class="form-control">
+        <label for="offer">Select Offer</label>
+        <select id="offer">
+          <option value="">Choose a Service</option>
+          <option value="SkillRack Program Count - ₹800">SkillRack Program Count - ₹800</option>
+          <option value="SkillRack Test - ₹50">SkillRack Test - ₹50</option>
+          <option value="Manual Writing - ₹500">Manual Writing - ₹500</option>
+          <option value="Online Certifications - ₹100">Online Certifications - ₹100</option>
+          <option value="Project Works - ₹500">Project Works - ₹500</option>
+          <option value="Record Works - ₹350">Record Works - ₹350</option>
+          <option value="Github Project Works - ₹300">Github Project Works - ₹300</option>
+          <option value="Github 50+ Star - ₹150">Github 50+ Star - ₹150</option>
+          <option value="Portfolio Build - ₹300">Portfolio Build - ₹300</option>
+          <option value="Resume Build - ₹100">Resume Build - ₹100</option>
+          <option value="Codechef Coding ID sale - ₹600">Codechef Coding ID sale - ₹600</option>
+          <option value="Atcoder Coding ID sale - ₹600">Atcoder Coding ID sale - ₹600</option>
+          <option value="Codeforces Coding ID sale - ₹800">Codeforces Coding ID sale - ₹800</option>
+          <option value="(IEEE paper + project) sale - ₹8000">(IEEE paper + project) sale - ₹8000</option>
+        </select>
+      </div>
+
+      <div class="form-control">
+        <label for="quantity">Quantity</label>
+        <select id="quantity">
+          <option value="">Select Quantity</option>
+          <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+          <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+          <option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+        </select>
+        <small>Please select quantity.</small>
+      </div>
+
+      <div class="form-control">
+        <label for="college">College</label>
+        <select id="college" onchange="toggleCollege()">
+          <option value="">Select College</option>
+          <option value="ST. JOSEPH'S INSTITUTE OF TECHNOLOGY">ST. JOSEPH'S INSTITUTE OF TECHNOLOGY</option>
+          <option value="ST. JOSEPH'S COLLEGE OF ENGINEERING">ST. JOSEPH'S COLLEGE OF ENGINEERING</option>
+          <option value="Others">Others (Mention Below)</option>
+        </select>
+        <small>Please select your college.</small>
+      </div>
+
+      <div class="form-control" id="otherCollegeGroup" style="display:none;">
+        <label for="otherCollege">Other College Name</label>
+        <input type="text" id="otherCollege" placeholder="Enter Your College Name">
+        <small>Please enter your college name.</small>
+      </div>
+
+      <div class="form-control">
+        <label for="department">Branch &amp; Degree</label>
+        <select id="department" onchange="toggleDepartment()">
+          <option value="">Select Branch &amp; Degree</option>
+          <option value="B.Tech IT">B.Tech IT</option><option value="B.E CSE">B.E CSE</option>
+          <option value="B.E ECE">B.E ECE</option><option value="B.E EEE">B.E EEE</option>
+          <option value="B.E MECH">B.E MECH</option><option value="B.E CIVIL">B.E CIVIL</option>
+          <option value="B.Tech AI & DS">B.Tech AI &amp; DS</option><option value="B.Tech AI & ML">B.Tech AI &amp; ML</option>
+          <option value="B.Tech Cyber Security">B.Tech Cyber Security</option>
+          <option value="B.Tech Biotechnology">B.Tech Biotechnology</option><option value="Other">Other (Mention Below)</option>
+        </select>
+        <small>Please select your Branch &amp; Degree.</small>
+      </div>
+
+      <div class="form-control" id="otherDepartmentGroup" style="display:none;">
+        <label for="otherDepartment">Mention Your Branch &amp; Degree</label>
+        <input type="text" id="otherDepartment" placeholder="Enter Your Branch &amp; Degree">
+        <small>Please enter your Branch &amp; Degree.</small>
+      </div>
+
+      <div class="button-group">
+        <button type="button" id="backBtn">Back</button>
+        <button type="submit" id="nextBtn">Next</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Warning Popup -->
+  <div id="warningPopup" class="warning-popup">
+    <div class="warning-box">
+      <div class="warning-icon">⚠️</div>
+      <h2>ODRS SECURITY WARNING</h2>
+      <p>Unauthorized inspection or source viewing is not allowed.</p>
+      <button onclick="closeWarning()">OK</button>
+    </div>
+  </div>
+
+  <style>
+    .warning-popup{display:none;position:fixed;inset:0;width:100%;height:100%;background:rgba(0,0,0,.7);justify-content:center;align-items:center;z-index:99999}
+    .warning-box{background:#fff;padding:25px;border-radius:15px;text-align:center;width:350px;max-width:calc(100% - 32px);box-shadow:0 0 25px rgba(0,0,0,.3)}
+    .warning-icon{font-size:60px}
+    .warning-box h2{color:#e53935;margin:10px 0}
+    .warning-box p{color:#555}
+    .warning-box button{margin-top:15px;padding:10px 20px;border:0;border-radius:8px;background:#e53935;color:white;cursor:pointer}
+  </style>
+
+  <script>
+    function showWarning(){document.getElementById("warningPopup").style.display="flex";}
+    function closeWarning(){document.getElementById("warningPopup").style.display="none";}
+    document.addEventListener("contextmenu",function(e){e.preventDefault();showWarning();});
+    document.addEventListener("keydown",function(e){
+      if(e.key==="F12"||(e.ctrlKey&&e.shiftKey&&["I","J","C"].includes(e.key.toUpperCase()))||(e.ctrlKey&&e.key.toUpperCase()==="U")){
+        e.preventDefault();showWarning();
+      }
+    });
+  </script>
+  <script src="script.js"></script>
 </body>
 </html>
