@@ -3,117 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thank You | ODRS TEAM</title>
-
+    <meta name="theme-color" content="#f5f8fc">
+    <title>Booking Confirmed | ODRS TEAM</title>
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="style.css">
+    <style>
+        .thankyou-page {
+            width: min(92%, 520px);
+            margin: 32px auto;
+            padding: 42px 34px;
+            text-align: center;
+            background: rgba(255,255,255,.97);
+            border-radius: 22px;
+            box-shadow: 0 16px 48px rgba(0,0,0,.18);
+            animation: thankyouPop .45s ease-out both;
+        }
+        .success-mark {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 24px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #e8f8ee;
+            color: #20a45a;
+            font-size: 58px;
+            font-weight: 800;
+            line-height: 1;
+            box-shadow: 0 0 0 10px rgba(32,164,90,.08);
+        }
+        .thankyou-page h1 {
+            margin: 0 0 14px;
+            color: #1d8b4d;
+            font-size: clamp(25px, 5vw, 32px);
+        }
+        .thankyou-page p {
+            margin: 12px 0;
+            color: #4b5563;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        .thankyou-page .brand-name { color: #202938; font-weight: 800; }
+        .thankyou-page .contact-note {
+            margin-top: 22px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: #f0f7ff;
+            color: #24517d;
+            font-weight: 600;
+        }
+        .thankyou-page .home-button {
+            display: inline-block;
+            width: 100%;
+            margin-top: 24px;
+            padding: 14px 20px;
+            border: 0;
+            border-radius: 10px;
+            background: #2587d7;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .thankyou-page .home-button:hover { background: #176db5; }
+        @keyframes thankyouPop {
+            from { opacity: 0; transform: translateY(14px) scale(.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @media (max-width: 480px) {
+            .thankyou-page { padding: 34px 22px; }
+        }
+    </style>
 </head>
-
 <body>
-
-<div class="container">
-
-    <div class="form thankyou-box">
-
-        <div class="success-icon">🎉</div>
-
-        <h2>Booking Submitted Successfully!</h2>
-
-        <p>
-            The <strong>ODRS TEAM</strong> will verify your details and contact you shortly.
-        </p>
-
-        <p>
-            Thank you for choosing <strong>ODRS TEAM</strong>. We appreciate your trust and look forward to serving you.
-        </p>
-
-        <button onclick="window.location.href='/'">
-            Back to Home
-        </button>
-
-    </div>
-
-</div>
-
-<!-- Warning Popup -->
-<div id="warningPopup" class="warning-popup">
-    <div class="warning-box">
-        <div class="warning-icon">⚠️</div>
-        <h2>ODRS SECURITY WARNING</h2>
-        <p>This application is protected. Unauthorized access, inspection, or debugging is prohibited.</p>
-        <button onclick="closeWarning()">OK</button>
-    </div>
-</div>
-
-<style>
-.warning-popup{
-    display:none;
-    position:fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    background:rgba(0,0,0,0.7);
-    justify-content:center;
-    align-items:center;
-    z-index:99999;
-}
-.warning-box{
-    background:#fff;
-    padding:25px;
-    border-radius:15px;
-    text-align:center;
-    width:350px;
-    box-shadow:0 0 25px rgba(0,0,0,0.3);
-}
-.warning-icon{
-    font-size:60px;
-}
-.warning-box h2{
-    color:#e53935;
-    margin:10px 0;
-}
-.warning-box p{
-    color:#555;
-}
-.warning-box button{
-    margin-top:15px;
-    padding:10px 20px;
-    border:none;
-    border-radius:8px;
-    background:#e53935;
-    color:white;
-    cursor:pointer;
-}
-</style>
-
-<script>
-function showWarning() {
-    document.getElementById("warningPopup").style.display = "flex";
-}
-
-function closeWarning() {
-    document.getElementById("warningPopup").style.display = "none";
-}
-
-// Right Click
-document.addEventListener("contextmenu", function(e) {
-    e.preventDefault();
-    showWarning();
-});
-
-// Keyboard Shortcuts
-document.addEventListener("keydown", function(e) {
-    if (
-        e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && ["I", "J", "C"].includes(e.key.toUpperCase())) ||
-        (e.ctrlKey && e.key.toUpperCase() === "U")
-    ) {
-        e.preventDefault();
-        showWarning();
-    }
-});
-</script>
-    
+    <main class="thankyou-page">
+        <div class="success-mark" role="img" aria-label="Success">✓</div>
+        <h1>Thank You for Choosing ODRS!</h1>
+        <p>Your booking request has been submitted successfully.</p>
+        <p class="contact-note">The ODRS Team will call you soon to confirm your booking and discuss the next steps.</p>
+        <p>We appreciate your trust in <span class="brand-name">ODRS TEAM</span>.</p>
+        <a class="home-button" href="https://odrs-company-io.vercel.app/">Back to ODRS Home</a>
+    </main>
 </body>
 </html>
