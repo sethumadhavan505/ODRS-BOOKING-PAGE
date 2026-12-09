@@ -1,5 +1,36 @@
 const form = document.getElementById("form");
 
+// Display an email validation popup for exactly 3 seconds.
+let emailErrorTimer;
+function showEmailError() {
+    let popup = document.getElementById("emailErrorPopup");
+    if (!popup) {
+        popup = document.createElement("div");
+        popup.id = "emailErrorPopup";
+        popup.setAttribute("role", "alert");
+        popup.setAttribute("aria-live", "assertive");
+        popup.textContent = "Please Enter the Correct Email ID";
+
+        const style = document.createElement("style");
+        style.textContent = `
+            #emailErrorPopup {
+                position: fixed; top: 24px; left: 50%; transform: translateX(-50%);
+                z-index: 100000; width: max-content; max-width: calc(100% - 32px);
+                padding: 14px 22px; border-radius: 10px; background: #e53935;
+                color: #fff; font: 600 15px/1.4 Arial, sans-serif; text-align: center;
+                box-shadow: 0 6px 22px rgba(0,0,0,.22);
+                opacity: 0; visibility: hidden; transition: opacity .2s ease;
+            }
+            #emailErrorPopup.show { opacity: 1; visibility: visible; }
+        `;
+        document.head.appendChild(style);
+        document.body.appendChild(popup);
+    }
+    popup.classList.add("show");
+    clearTimeout(emailErrorTimer);
+    emailErrorTimer = setTimeout(() => popup.classList.remove("show"), 3000);
+}
+
 form.addEventListener("submit", function (e) {
     e.preventDefault();
 
@@ -14,9 +45,10 @@ form.addEventListener("submit", function (e) {
     const otherCollege = document.getElementById("otherCollege").value.trim();
     const otherDepartment = document.getElementById("otherDepartment").value.trim();
 
-    // Email is entered manually by the customer
-    if (email === "") {
-        alert("Please enter your Gmail address.");
+    // Accept only correctly formatted Gmail addresses.
+    if (!/^[a-zA-Z0-9._%+-]+@gmail\\.com$/i.test(email)) {
+        showEmailError();
+        document.getElementById("email").focus();
         return;
     }
 
@@ -42,12 +74,6 @@ form.addEventListener("submit", function (e) {
     // Department - Other
     if (department === "Other" && otherDepartment === "") {
         alert("Please enter your Branch & Degree.");
-        return;
-    }
-
-    // Gmail Validation (format + domain)
-    if (!/^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(email)) {
-        alert("Please enter a valid Gmail address, for example sample@gmail.com.");
         return;
     }
 
