@@ -90,12 +90,30 @@ document.getElementById("payBtn").addEventListener("click", function () {
 
     })
     .then(function () {
-
+        // Save the confirmed booking to the shared ODRS History database.
+        return fetch("https://odrs-history.vercel.app/api/bookings", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                name: name,
+                email: email,
+                phone: phone,
+                quantity: quantity,
+                service_type: offer,
+                college: college,
+                department: dept
+            })
+        }).then(async function (response) {
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(result.error || "Booking could not be saved to ODRS History.");
+            }
+            return result;
+        });
+    })
+    .then(function () {
         localStorage.clear();
-
-        // Redirect after successful submission
         window.location.href = "thankyou.html";
-
     })
     .catch(function (error) {
 
