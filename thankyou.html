@@ -8,14 +8,31 @@
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="style.css">
     <style>
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            margin: 0;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: stretch;
+            justify-content: stretch;
+            padding: 0;
+        }
         .thankyou-page {
-            width: min(92%, 520px);
-            margin: 32px auto;
-            padding: 42px 34px;
+            width: 100%;
+            min-height: 100vh;
+            margin: 0;
+            padding: clamp(28px, 6vw, 80px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             text-align: center;
             background: rgba(255,255,255,.97);
-            border-radius: 22px;
-            box-shadow: 0 16px 48px rgba(0,0,0,.18);
+            border-radius: 0;
+            box-shadow: none;
             animation: thankyouPop .45s ease-out both;
         }
         .success-mark {
@@ -54,7 +71,7 @@
         }
         .thankyou-page .home-button {
             display: inline-block;
-            width: 100%;
+            width: min(100%, 360px);
             margin-top: 24px;
             padding: 14px 20px;
             border: 0;
@@ -72,7 +89,7 @@
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
         @media (max-width: 480px) {
-            .thankyou-page { padding: 34px 22px; }
+            .thankyou-page { padding: 28px 20px; }
         }
     </style>
 </head>
