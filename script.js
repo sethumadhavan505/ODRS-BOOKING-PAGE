@@ -140,7 +140,7 @@ form.addEventListener("submit", function (e) {
     }
 
     // Redirect
-    window.location.href = "/payment";
+    window.location.href = "/verify-otp";
 });
 
 
