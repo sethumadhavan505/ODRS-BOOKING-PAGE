@@ -118,7 +118,8 @@ document.getElementById("payBtn").addEventListener("click", function () {
                 quantity: quantity,
                 service_type: offer,
                 college: college,
-                department: dept
+                department: dept,
+                phone_verification_token: localStorage.getItem("odrsPhoneVerifiedToken")
             })
         }).then(async function (response) {
             const result = await response.json().catch(() => ({}));
