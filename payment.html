@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body style="visibility:hidden;">
 
 <div class="container payment-box">
 
@@ -36,6 +36,23 @@
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
 <script>
+(async function requireVerifiedPhone() {
+    const token = localStorage.getItem("odrsPhoneVerifiedToken");
+    const phone = localStorage.getItem("odrsPhone");
+    if (!token || !phone) { window.location.replace("/"); return; }
+    try {
+        const response = await fetch("/api/otp/session", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ token, phone })
+        });
+        if (!response.ok) throw new Error("Phone verification required");
+        document.body.style.visibility = "visible";
+    } catch (_) {
+        localStorage.removeItem("odrsPhoneVerifiedToken");
+        window.location.replace("/verify-otp");
+    }
+})();
 
 emailjs.init("2HLt93pZy8mj117BT");
 
