@@ -4,7 +4,7 @@ function reply(res,status,data){res.setHeader("Access-Control-Allow-Origin",ALLO
 module.exports = async function handler(req,res){
  if(req.method==="OPTIONS")return res.status(204).setHeader("Access-Control-Allow-Origin",ALLOWED_ORIGIN).setHeader("Access-Control-Allow-Headers","Content-Type").end();
  if(req.method!=="POST")return reply(res,405,{error:"Method not allowed"});
- const {TWILIO_ACCOUNT_SID:sid,TWILIO_AUTH_TOKEN:auth,TWILIO_VERIFY_SERVICE_SID:service}=process.env;
+ const {TWILIO_API_KEY_SID:sid,TWILIO_API_KEY_SECRET:auth,TWILIO_VERIFY_SERVICE_SID:service}=process.env;
  if(!sid||!auth||!service)return reply(res,503,{error:"SMS service is not configured. Please contact ODRS."});
  const phone=String(req.body?.phone||"");
  if(!/^[0-9]{10}$/.test(phone))return reply(res,400,{error:"Enter a valid 10-digit Indian mobile number."});
