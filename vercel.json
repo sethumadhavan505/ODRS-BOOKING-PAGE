@@ -5,6 +5,10 @@
       "destination": "/payment.html"
     },
     {
+      "source": "/verify-otp",
+      "destination": "/verify-otp.html"
+    },
+    {
       "source": "/home",
       "destination": "/index.html"
     }
