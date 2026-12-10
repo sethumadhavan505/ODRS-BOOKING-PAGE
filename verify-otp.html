@@ -1,23 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Verify Mobile | ODRS Booking</title><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10004b">
+<title>Verify Mobile | ODRS Booking</title>
+<link rel="icon" href="favicon.ico">
 <style>
-.otp-box{padding:32px;text-align:center}.otp-box p{color:#555;line-height:1.6;margin:12px 0}
-.otp-phone{font-weight:700;color:#173b67}.otp-input{width:100%;padding:15px;border:2px solid #dce3eb;border-radius:8px;font-size:26px;letter-spacing:12px;text-align:center;margin:16px 0}
-.otp-actions{display:flex;gap:10px}.otp-actions button{flex:1}.otp-note{font-size:13px;color:#666}
-#otpMessage{min-height:24px;font-size:14px;color:#d33;margin:8px 0}
-</style></head>
-<body><main class="container otp-box">
-<h2>Verify your phone number</h2>
-<p>We will send a 6-digit verification code to<br><span class="otp-phone" id="phoneLabel"></span></p>
+:root{color-scheme:light;--purple:#6515e8;--deep:#2b08a8;--ink:#11132f;--muted:#626681}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;display:grid;place-items:center;padding:36px 18px;overflow-x:hidden;color:var(--ink);background:radial-gradient(ellipse at 8% 100%,#9b00db 0,transparent 34%),radial-gradient(ellipse at 100% 10%,#5e00a9 0,transparent 38%),linear-gradient(135deg,#08033c 0%,#19005d 52%,#100044 100%);position:relative}
+body:before,body:after{content:"";position:fixed;pointer-events:none;z-index:0;border:1px solid rgba(175,94,255,.22);filter:blur(.2px);transform:rotate(-25deg);border-radius:48%}
+body:before{width:75vw;height:24vw;min-height:220px;left:-15vw;top:35vh;background:linear-gradient(110deg,rgba(125,37,255,.5),rgba(31,10,121,.05));box-shadow:0 0 90px rgba(115,28,255,.18)}
+body:after{width:80vw;height:28vw;min-height:240px;right:-25vw;bottom:5vh;background:linear-gradient(110deg,rgba(93,12,219,.05),rgba(148,17,255,.45));box-shadow:0 0 100px rgba(154,30,255,.2)}
+.otp-shell{width:min(100%,820px);position:relative;z-index:1;padding:0 18px}
+.otp-box{position:relative;text-align:center;padding:112px 48px 48px;border:1px solid rgba(255,255,255,.75);border-radius:42px;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(248,246,255,.96));box-shadow:0 28px 90px rgba(5,0,35,.38),0 0 45px rgba(155,55,255,.22);overflow:visible}
+.otp-box:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:linear-gradient(135deg,#fff,#c18bff,#fff,#8a39ff);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.otp-emblem{position:absolute;top:-58px;left:50%;transform:translateX(-50%);width:116px;height:116px;border-radius:34px;display:grid;place-items:center;background:linear-gradient(145deg,#8b35ff,#3210bd);border:8px solid rgba(255,255,255,.9);box-shadow:0 12px 35px rgba(83,24,202,.35)}
+.otp-emblem svg{width:58px;height:58px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.2))}
+.otp-box h1{font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-1.3px;margin:0 0 18px;font-weight:800;color:#10122e}
+.otp-box h1 span{color:#6718df}
+.otp-intro{font-size:clamp(16px,2.2vw,22px);line-height:1.5;color:var(--muted);margin:0 0 16px}
+.otp-phone{display:inline-flex;align-items:center;gap:12px;padding:12px 28px;border-radius:999px;background:#eee8ff;color:#271071;font-weight:800;font-size:clamp(18px,2.5vw,27px);letter-spacing:.2px}
+.otp-phone svg{width:23px;height:23px;fill:currentColor}
+#otpMessage{min-height:64px;display:flex;align-items:center;justify-content:center;gap:10px;margin:28px auto 30px;padding:12px 18px;border-radius:20px;font-size:clamp(14px,2vw,19px);font-weight:650;color:#a51e32;background:#fff0f1;border:1px solid #ffd9de}
+#otpMessage.success{color:#078331;background:#e1f8e9;border-color:#c7f0d5}
+#otpMessage svg{width:22px;height:22px;flex:none}
+.otp-input{display:block;width:min(100%,650px);height:92px;margin:0 auto 34px;padding:0 12px;border:2px solid #d9dced;border-radius:19px;background-color:#fff;background-image:repeating-linear-gradient(to right,transparent 0 calc(16.6666667% - 1px),#d9dced calc(16.6666667% - 1px) 16.6666667%);box-shadow:inset 0 1px 3px rgba(20,20,60,.03);font-size:30px;font-weight:800;letter-spacing:clamp(12px,4vw,27px);text-align:center;color:#252744;outline:none;transition:border-color .2s,box-shadow .2s}
+.otp-input:focus{border-color:#852cff;box-shadow:0 0 0 4px rgba(126,43,255,.12),0 8px 22px rgba(126,43,255,.1)}
+.otp-input::placeholder{color:#30344b;opacity:1}
+#verifyBtn{width:100%;min-height:78px;border:0;border-radius:20px;background:linear-gradient(100deg,#7620f4,#3906b8);color:white;font-size:clamp(18px,2.5vw,25px);font-weight:800;cursor:pointer;box-shadow:0 13px 24px rgba(83,24,190,.25);transition:transform .18s,filter .18s}
+#verifyBtn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08)}
+#verifyBtn:disabled{opacity:.65;cursor:wait}
+.otp-note{margin:26px 0 28px;color:#70738d;font-size:clamp(15px,2vw,20px)}
+.otp-actions{display:flex;gap:18px;justify-content:center}
+.otp-actions button{flex:1;min-height:62px;border-radius:17px;font-size:clamp(15px,2vw,20px);font-weight:750;cursor:pointer;transition:all .18s}
+#resendBtn{border:1px solid #e0e1ec;background:#e9eaf2;color:#777b91}
+#resendBtn:not(:disabled){background:#f3edff;border-color:#cbb0ff;color:#4b13ba}
+#backBtn{border:2px solid #c7a5ff;background:#fff;color:#4210b7}
+#backBtn:hover{background:#f4edff}
+.otp-actions button:disabled{cursor:not-allowed;opacity:.72}
+@media(max-width:600px){body{padding:70px 12px 24px}.otp-shell{padding:0 4px}.otp-box{padding:82px 20px 25px;border-radius:28px}.otp-emblem{width:88px;height:88px;top:-46px;border-radius:27px}.otp-emblem svg{width:45px;height:45px}.otp-box h1{font-size:28px}.otp-phone{padding:10px 18px}.otp-input{height:70px;margin-bottom:24px;font-size:24px;letter-spacing:clamp(8px,3vw,17px)}#otpMessage{margin:22px auto 24px;min-height:58px;border-radius:15px}#verifyBtn{min-height:64px;border-radius:15px}.otp-actions{gap:10px}.otp-actions button{min-height:56px;border-radius:13px;font-size:14px}.otp-note{margin:21px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="otp-shell">
+<section class="otp-box" aria-labelledby="otpHeading">
+<div class="otp-emblem" aria-hidden="true">
+<svg viewBox="0 0 64 64" fill="none"><path d="M32 5 53 13v16c0 14-8.8 23.7-21 30C19.8 52.7 11 43 11 29V13L32 5Z" fill="url(#shield)"/><path d="M23 20c-2.2 1.4-3.4 4.1-2.7 7.1 1.5 7.2 9.4 15.1 16.6 16.6 3 .7 5.7-.5 7.1-2.7l1.7-2.7-8.1-5-3.2 3.4c-3.1-1.3-5.8-4-7.1-7.1l3.4-3.2-5-8.1-2.7 1.7Z" fill="white"/><defs><linearGradient id="shield" x1="11" y1="5" x2="53" y2="59"><stop stop-color="#B46BFF"/><stop offset="1" stop-color="#3210BD"/></linearGradient></defs></svg>
+</div>
+<h1 id="otpHeading">Verify Your <span>Phone Number</span></h1>
+<p class="otp-intro">We will send a 6-digit verification code to</p>
+<div class="otp-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.36 2.3.55 3.6.55a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.19 2.5.55 3.6a1 1 0 0 1-.25 1l-2.2 2.2Z"/></svg><span id="phoneLabel"></span></div>
 <div id="otpMessage" role="status" aria-live="polite"></div>
-<input class="otp-input" id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="6-digit OTP">
-<div class="otp-actions"><button id="verifyBtn" type="button">Verify &amp; Continue</button></div>
+<input class="otp-input" id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="• • • • • •" aria-label="6-digit OTP">
+<button id="verifyBtn" type="button">✓ &nbsp; Verify &amp; Continue &nbsp; →</button>
 <p class="otp-note" id="resendLabel">You can request another code after 30 seconds.</p>
-<button id="resendBtn" type="button" disabled>Resend OTP</button>
-<button id="backBtn" type="button" style="background:#6c757d">Back to Booking</button>
+<div class="otp-actions">
+<button id="resendBtn" type="button" disabled>↻ &nbsp; Resend OTP</button>
+<button id="backBtn" type="button">← &nbsp; Back to Booking</button>
+</div>
+</section>
 </main>
 <script>
 const phone = localStorage.getItem("odrsPhone") || "";
@@ -28,7 +73,7 @@ const resendBtn = document.getElementById("resendBtn");
 const codeInput = document.getElementById("otpCode");
 label.textContent = phone ? "+91 " + phone.replace(/([0-9]{2})[0-9]{6}([0-9]{2})/, "$1••••••$2") : "Phone number missing";
 let resendSeconds = 30, timer;
-function message(text, error=true){msg.textContent=text;msg.style.color=error?"#d33":"#16834a";}
+function message(text,error=true){msg.textContent=text;msg.classList.toggle("success",!error);if(!error){msg.insertAdjacentHTML("afterbegin",'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#13b94f"/><path d="m7 12 3.2 3.2L17.5 8" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>');}}
 async function sendOtp(){
   resendBtn.disabled=true; message("Sending OTP…",false);
   try {
@@ -45,9 +90,11 @@ verifyBtn.addEventListener("click",async()=>{
   const r=await fetch("/api/otp/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone,code})});
   const d=await r.json();if(!r.ok)throw new Error(d.error||"OTP verification failed.");
   localStorage.setItem("odrsPhoneVerifiedToken",d.token);message("Phone verified successfully.",false);window.location.replace("/payment");
- }catch(e){message(e.message);verifyBtn.disabled=false;verifyBtn.textContent="Verify & Continue";}
+ }catch(e){message(e.message);verifyBtn.disabled=false;verifyBtn.textContent="✓  Verify & Continue  →";}
 });
 resendBtn.addEventListener("click",sendOtp);
 document.getElementById("backBtn").addEventListener("click",()=>window.location.replace("/"));
 if(!/^[0-9]{10}$/.test(phone)){message("Phone number missing. Please return to the booking form.");verifyBtn.disabled=true;resendBtn.disabled=true;}else sendOtp();
-</script></body></html>
+</script>
+</body>
+</html>
