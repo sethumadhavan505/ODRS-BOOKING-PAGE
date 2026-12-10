@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verify Mobile | ODRS Booking</title><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="style.css">
+<style>
+.otp-box{padding:32px;text-align:center}.otp-box p{color:#555;line-height:1.6;margin:12px 0}
+.otp-phone{font-weight:700;color:#173b67}.otp-input{width:100%;padding:15px;border:2px solid #dce3eb;border-radius:8px;font-size:26px;letter-spacing:12px;text-align:center;margin:16px 0}
+.otp-actions{display:flex;gap:10px}.otp-actions button{flex:1}.otp-note{font-size:13px;color:#666}
+#otpMessage{min-height:24px;font-size:14px;color:#d33;margin:8px 0}
+</style></head>
+<body><main class="container otp-box">
+<h2>Verify your phone number</h2>
+<p>We will send a 6-digit verification code to<br><span class="otp-phone" id="phoneLabel"></span></p>
+<div id="otpMessage" role="status" aria-live="polite"></div>
+<input class="otp-input" id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="6-digit OTP">
+<div class="otp-actions"><button id="verifyBtn" type="button">Verify &amp; Continue</button></div>
+<p class="otp-note" id="resendLabel">You can request another code after 30 seconds.</p>
+<button id="resendBtn" type="button" disabled>Resend OTP</button>
+<button id="backBtn" type="button" style="background:#6c757d">Back to Booking</button>
+</main>
+<script>
+const phone = localStorage.getItem("odrsPhone") || "";
+const label = document.getElementById("phoneLabel");
+const msg = document.getElementById("otpMessage");
+const verifyBtn = document.getElementById("verifyBtn");
+const resendBtn = document.getElementById("resendBtn");
+const codeInput = document.getElementById("otpCode");
+label.textContent = phone ? "+91 " + phone.replace(/(\\d{2})\\d{6}(\\d{2})/, "$1••••••$2") : "Phone number missing";
+let resendSeconds = 30, timer;
+function message(text, error=true){msg.textContent=text;msg.style.color=error?"#d33":"#16834a";}
+async function sendOtp(){
+  resendBtn.disabled=true; message("Sending OTP…",false);
+  try {
+    const r=await fetch("/api/otp/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone})});
+    const d=await r.json(); if(!r.ok) throw new Error(d.error||"Could not send OTP.");
+    message("OTP sent. Please check your SMS.",false); startTimer();
+  } catch(e){message(e.message);resendBtn.disabled=false;}
+}
+function startTimer(){clearInterval(timer);resendSeconds=30;document.getElementById("resendLabel").textContent="Resend available in 00:30";timer=setInterval(()=>{resendSeconds--;document.getElementById("resendLabel").textContent="Resend available in 00:"+String(resendSeconds).padStart(2,"0");if(resendSeconds<=0){clearInterval(timer);resendBtn.disabled=false;document.getElementById("resendLabel").textContent="Didn't receive the code?";}},1000);}
+verifyBtn.addEventListener("click",async()=>{
+ const code=codeInput.value.trim(); if(!/^\\d{6}$/.test(code)){message("Enter the 6-digit OTP.");return;}
+ verifyBtn.disabled=true;verifyBtn.textContent="Verifying…";
+ try{
+  const r=await fetch("/api/otp/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone,code})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||"OTP verification failed.");
+  localStorage.setItem("odrsPhoneVerifiedToken",d.token);message("Phone verified successfully.",false);window.location.replace("/payment");
+ }catch(e){message(e.message);verifyBtn.disabled=false;verifyBtn.textContent="Verify & Continue";}
+});
+resendBtn.addEventListener("click",sendOtp);
+document.getElementById("backBtn").addEventListener("click",()=>window.location.replace("/"));
+if(!/^\\d{10}$/.test(phone)){message("Phone number missing. Please return to the booking form.");verifyBtn.disabled=true;resendBtn.disabled=true;}else sendOtp();
+</script></body></html>
