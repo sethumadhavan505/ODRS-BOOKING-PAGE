@@ -8,7 +8,7 @@ module.exports=async function handler(req,res){
  const {TWILIO_ACCOUNT_SID:sid,TWILIO_AUTH_TOKEN:auth,TWILIO_VERIFY_SERVICE_SID:service,ODRS_OTP_SECRET:secret}=process.env;
  if(!sid||!auth||!service||!secret)return reply(res,503,{error:"SMS verification is not configured. Please contact ODRS."});
  const phone=String(req.body?.phone||""),code=String(req.body?.code||"");
- if(!/^\\d{10}$/.test(phone)||!/^\\d{6}$/.test(code))return reply(res,400,{error:"Enter a valid phone number and 6-digit OTP."});
+ if(!/^[0-9]{10}$/.test(phone)||!/^[0-9]{6}$/.test(code))return reply(res,400,{error:"Enter a valid phone number and 6-digit OTP."});
  try{
   const body=new URLSearchParams({To:"+91"+phone,Code:code});
   const response=await fetch("https://verify.twilio.com/v2/Services/"+encodeURIComponent(service)+"/VerificationCheck",{method:"POST",headers:{Authorization:"Basic "+Buffer.from(sid+":"+auth).toString("base64"),"Content-Type":"application/x-www-form-urlencoded"},body});
