@@ -40,12 +40,12 @@ Users can register for ODRS services, complete payment using a QR code, and rece
 
 Create a **Twilio Verify Service** and configure these environment variables in the ODRS Booking Vercel project:
 
-- `TWILIO_ACCOUNT_SID`
-- `TWILIO_AUTH_TOKEN`
+- `TWILIO_API_KEY_SID` (Twilio API Key SID)
+- `TWILIO_API_KEY_SECRET` (matching API Key secret)
 - `TWILIO_VERIFY_SERVICE_SID`
 - `ODRS_OTP_SECRET` (long random secret)
 
-Set the **same `ODRS_OTP_SECRET`** in the History Vercel project. Keep all secrets in Vercel Environment Variables only, never in GitHub or frontend code. Confirm that the Twilio account and Verify service are enabled for SMS delivery to India. Redeploy both Vercel projects after setting the variables.
+Set the **same `ODRS_OTP_SECRET`** in the History Vercel project. Keep all secrets in Vercel Environment Variables only, never in GitHub or frontend code. Confirm that the Twilio account and Verify service are enabled for SMS delivery to India. If you use a Twilio trial account, recipient numbers must be verified in Twilio first. Redeploy both Vercel projects after setting the variables.
 
 The OTP proof is signed server-side, expires after 30 minutes, and is validated again by the History API before a booking is stored. Twilio controls OTP expiry and verification attempts; configure service-level rate limits in Twilio as appropriate.
 
