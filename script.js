@@ -1,5 +1,35 @@
 const form = document.getElementById("form");
 
+// Show the custom required-details warning for 3 seconds.
+let requiredDetailsTimer;
+let requiredDetailsAnimation;
+function showRequiredDetailsPopup(message = "Please fill all details.") {
+    const popup = document.getElementById("requiredDetailsPopup");
+    const messageElement = document.getElementById("requiredDetailsMessage");
+    const timerBar = document.getElementById("requiredDetailsTimerBar");
+
+    if (!popup || !messageElement || !timerBar) return;
+
+    messageElement.textContent = message;
+    popup.setAttribute("aria-hidden", "false");
+    popup.classList.add("is-visible");
+
+    clearTimeout(requiredDetailsTimer);
+    cancelAnimationFrame(requiredDetailsAnimation);
+    timerBar.style.transition = "none";
+    timerBar.style.transform = "scaleX(1)";
+    // Force the browser to restart the 3-second progress animation.
+    void timerBar.offsetWidth;
+    timerBar.style.transition = "transform 3s linear";
+    timerBar.style.transform = "scaleX(0)";
+
+    requiredDetailsTimer = setTimeout(() => {
+        popup.classList.remove("is-visible");
+        popup.setAttribute("aria-hidden", "true");
+    }, 3000);
+}
+
+
 // Display an email validation popup for exactly 3 seconds.
 let emailErrorTimer;
 function showEmailError() {
@@ -63,19 +93,19 @@ form.addEventListener("submit", function (e) {
         college === "" ||
         department === ""
     ) {
-        alert("Please fill all details.");
+        showRequiredDetailsPopup();
         return;
     }
 
     // College - Others
     if (college === "Others" && otherCollege === "") {
-        alert("Please enter your college name.");
+        showRequiredDetailsPopup("Please enter your college name.");
         return;
     }
 
     // Department - Other
     if (department === "Other" && otherDepartment === "") {
-        alert("Please enter your Branch & Degree.");
+        showRequiredDetailsPopup("Please enter your Branch & Degree.");
         return;
     }
 
