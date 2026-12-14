@@ -11,25 +11,32 @@
   padding: 0;
   }
 
+/* Keep the background covering the full document, including scroll/overscroll areas. */
+html {
+  min-height: 100%;
+  width: 100%;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("./img1.jpg") center center / cover no-repeat fixed;
+  background-color: #31004f;
+}
+
 body {
-background: linear-gradient(
-to bottom,
-rgba(0,0,0,.5),
-rgba(0,0,0,.5)
-),
-url("./img1.jpg");
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: transparent;
 
-background-position: center;
-background-size: cover;
-background-repeat: no-repeat;
+  font-family: 'Open Sans', sans-serif;
 
-font-family: 'Open Sans', sans-serif;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 12px;
+}
 
-display: flex;
-align-items: center;
-justify-content: center;
-
-min-height: 100vh;
+.container {
+  margin: auto;
 }
 
 .container {
