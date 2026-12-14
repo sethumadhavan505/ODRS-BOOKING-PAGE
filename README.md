@@ -26,7 +26,8 @@ Users can register for ODRS services, complete payment using a QR code, and rece
 | CodeChef Coding ID Sale | ₹600 |
 | AtCoder Coding ID Sale | ₹600 |
 | CodeForces Coding ID Sale | ₹800 |
-| IEEE Paper Sale | ₹5000 |
+| IEEE Research Paper | ₹5000 |
+| IEEE Paper + Project Sale | ₹8000 |
 ---
 
 ## Booking Workflow
