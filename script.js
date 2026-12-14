@@ -77,16 +77,11 @@ form.addEventListener("submit", function (e) {
     const referredPersonInput = document.getElementById("referredPerson");
     const referredPerson = referredPersonInput.value.trim();
 
-    // Accept only correctly formatted Gmail addresses.
-    if (!/^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(email)) {
-        showEmailError();
-        document.getElementById("email").focus();
-        return;
-    }
-
-    // Basic Validation
+    // Basic required-field validation runs first.
+    // An empty email is a missing detail, not an incorrect email.
     if (
         name === "" ||
+        email === "" ||
         phone === "" ||
         offer === "" ||
         quantity === "" ||
@@ -94,6 +89,13 @@ form.addEventListener("submit", function (e) {
         department === ""
     ) {
         showRequiredDetailsPopup();
+        return;
+    }
+
+    // Only show the email-specific warning when a non-empty email is incorrect.
+    if (!/^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(email)) {
+        showEmailError();
+        document.getElementById("email").focus();
         return;
     }
 
