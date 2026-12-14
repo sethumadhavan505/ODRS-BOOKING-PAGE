@@ -19,6 +19,7 @@ Users can register for ODRS services, complete payment using a QR code, and rece
 | Project Works | ₹500 |
 | Record Works | ₹350 |
 | GitHub Project Works | ₹300 |
+| GitHub Open Source Contribution | ₹300 per one contribution |
 | GitHub 50+ Star | ₹150 |
 | Portfolio Build | ₹300 |
 | Resume Build | ₹100 |
