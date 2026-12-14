@@ -44,6 +44,8 @@ form.addEventListener("submit", function (e) {
 
     const otherCollege = document.getElementById("otherCollege").value.trim();
     const otherDepartment = document.getElementById("otherDepartment").value.trim();
+    const referredPersonInput = document.getElementById("referredPerson");
+    const referredPerson = referredPersonInput.value.trim();
 
     // Accept only correctly formatted Gmail addresses.
     if (!/^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(email)) {
@@ -74,6 +76,14 @@ form.addEventListener("submit", function (e) {
     // Department - Other
     if (department === "Other" && otherDepartment === "") {
         alert("Please enter your Branch & Degree.");
+        return;
+    }
+
+    // Referred person is optional. When provided, require at least 25 characters.
+    // Users without a referral can enter NILL.
+    if (referredPerson !== "" && referredPerson.length < 25 && referredPerson.toUpperCase() !== "NILL") {
+        alert("Refered Person must contain at least 25 characters, or enter NILL.");
+        referredPersonInput.focus();
         return;
     }
 
@@ -126,6 +136,7 @@ form.addEventListener("submit", function (e) {
     localStorage.setItem("odrsPhone", phone);
     localStorage.setItem("odrsOffer", offer);
     localStorage.setItem("odrsQuantity", quantity);
+    localStorage.setItem("odrsReferredPerson", referredPerson || "NILL");
 
     if (college === "Others") {
         localStorage.setItem("odrsCollege", otherCollege);
