@@ -141,6 +141,23 @@
     </form>
   </div>
 
+  <!-- Required Details Warning Popup -->
+  <div id="requiredDetailsPopup" class="required-details-overlay" role="alertdialog"
+       aria-modal="true" aria-labelledby="requiredDetailsTitle"
+       aria-describedby="requiredDetailsMessage" aria-hidden="true">
+    <div class="required-details-card">
+      <div class="required-details-icon" aria-hidden="true">
+        <span>!</span>
+      </div>
+      <h2 id="requiredDetailsTitle">Warning</h2>
+      <p id="requiredDetailsMessage">Please fill all details.</p>
+      <div class="required-details-timer" aria-hidden="true">
+        <span id="requiredDetailsTimerBar"></span>
+      </div>
+      <small> This message will close automatically in 3 seconds.</small>
+    </div>
+  </div>
+
   <!-- Warning Popup -->
   <div id="warningPopup" class="warning-popup">
     <div class="warning-box">
