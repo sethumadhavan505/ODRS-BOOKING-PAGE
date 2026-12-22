@@ -37,28 +37,6 @@ Users can register for ODRS services, complete payment using a QR code, and rece
 3. User scans the payment QR and submits the booking acknowledgement.
 4. ODRS confirmation emails are sent and the booking is saved to ODRS History.
 
-1. User enters:
-
-   * Name
-   * Email
-   * Phone Number
-   * Service Required
-   * Branch & Department
-
-2. Clicks **Next**
-
-3. Redirected to Payment Page
-
-4. Scans QR Code and completes payment
-
-5. Checks acknowledgement checkbox
-
-6. Clicks **Submit**
-
-7. ODRS Team receives booking details via email
-
-8. Student receives confirmation email automatically
-
 ---
 
 ## ODRS TEAM
