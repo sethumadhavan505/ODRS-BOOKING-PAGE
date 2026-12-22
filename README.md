@@ -14,6 +14,7 @@ Users can register for ODRS services, complete payment using a QR code, and rece
 |---------|------:|
 | SkillRack Program Count | ₹800 |
 | SkillRack Test | ₹50 |
+| SkillRack 50 Bronze | ₹200 |
 | Manual Writing | ₹500 |
 | Online Certifications | ₹100 |
 | Project Works | ₹500 |
