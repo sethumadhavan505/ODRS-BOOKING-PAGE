@@ -183,7 +183,7 @@ form.addEventListener("submit", function (e) {
     }
 
     // Redirect
-    window.location.href = "/verify-otp";
+    window.location.href = "/payment";
 });
 
 
